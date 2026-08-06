@@ -2,48 +2,84 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    use Notifiable;
     protected $fillable = [
-        'name',
+        'student_number',
+        'full_name',
         'email',
+        'email_verified_at',
+        'phone_number',
         'password',
+        'faculty_id',
+        'study_program_id',
+        'class_id',
+        'place_of_birth',
+        'date_of_birth',
+        'gender',
+        'province',
+        'regency',
+        'subdistrict',
+        'village',
+        'address',
+        'gpa',
+        'profile',
+        'is_verified_applicant',
+        'certificate_file',
+        'status_account',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+            'date_of_birth' => 'date',
+            'gpa' => 'decimal:2',
+            'is_verified_applicant' => 'boolean',
             'password' => 'hashed',
         ];
+    }
+
+    public function faculty(): BelongsTo
+    {
+        return $this->belongsTo(Faculty::class);
+    }
+
+    public function studyProgram(): BelongsTo
+    {
+        return $this->belongsTo(StudyProgram::class);
+    }
+
+    public function classGroup(): BelongsTo
+    {
+        return $this->belongsTo(ClassGroup::class, 'class_id');
+    }
+
+    public function experiences(): HasMany
+    {
+        return $this->hasMany(UserExperience::class);
+    }
+
+    public function document(): HasOne
+    {
+        return $this->hasOne(UserDocument::class);
+    }
+
+    public function takenCourses(): HasMany
+    {
+        return $this->hasMany(TakenCourse::class);
     }
 }

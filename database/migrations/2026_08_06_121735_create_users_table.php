@@ -12,11 +12,29 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
+           $table->id();
+            $table->string('student_number', 20)->unique();
+            $table->string('full_name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('phone_number', 20)->nullable();
             $table->string('password');
+            $table->foreignId('faculty_id')->nullable()->constrained('faculties')->onDelete('set null');
+            $table->foreignId('study_program_id')->nullable()->constrained('study_programs')->onDelete('set null');
+           $table->foreignId('class_id')->nullable()->constrained('class_groups')->onDelete('set null');
+            $table->string('place_of_birth')->nullable();
+            $table->date('date_of_birth')->nullable();
+            $table->enum('gender', ['male', 'female'])->nullable();
+            $table->text('province')->nullable();
+            $table->text('regency')->nullable();
+            $table->text('subdistrict')->nullable();
+            $table->text('village')->nullable();
+            $table->text('address')->nullable();
+            $table->decimal('gpa', 3, 2)->nullable();
+            $table->string('profile')->nullable();
+            $table->boolean('is_verified_applicant')->default(false);
+            $table->string('certificate_file')->nullable();
+            $table->enum('status_account', ['active', 'inactive'])->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
