@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class User extends Authenticatable implements MustVerifyEmail
 {
     use Notifiable;
+
     protected $fillable = [
         'student_number',
         'full_name',
@@ -53,6 +54,7 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    // Eloquent Relationships
     public function faculty(): BelongsTo
     {
         return $this->belongsTo(Faculty::class);

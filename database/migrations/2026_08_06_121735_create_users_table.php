@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('password');
             $table->foreignId('faculty_id')->nullable()->constrained('faculties')->onDelete('set null');
             $table->foreignId('study_program_id')->nullable()->constrained('study_programs')->onDelete('set null');
-           $table->foreignId('class_id')->nullable()->constrained('class_groups')->onDelete('set null');
+            $table->foreignId('class_id')->nullable()->constrained('class_groups')->onDelete('set null');
             $table->string('place_of_birth')->nullable();
             $table->date('date_of_birth')->nullable();
             $table->enum('gender', ['male', 'female'])->nullable();
