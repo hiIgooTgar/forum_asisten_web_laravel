@@ -47,13 +47,13 @@
 
                 <div class="relative z-10 w-full my-4 sm:my-6 md:mt-8 flex-1 flex items-center justify-center">
                     <div class="banner-slide w-full transition-all duration-700 block opacity-100 scale-100">
-                        <img src="{{ asset('images/banner/fa_ganjil_25.jpg') }}" alt="Suasana Praktikum Laboratorium" class="w-full h-[180px] sm:h-[220px] md:h-[240px] lg:h-[320px] object-cover object-center rounded-xl shadow-2xl border border-white/10">
+                        <img src="{{ asset('images/banner/fa_ganjil_25.jpg') }}" alt="Suasana Praktikum Laboratorium" class="w-full h-[180px] sm:h-[220px] md:h-[240px] lg:h-[320px] object-cover object-center  rounded-mdshadow-2xl border border-white/10">
                     </div>
                     <div class="banner-slide w-full transition-all duration-700 hidden opacity-0 scale-95">
-                        <img src="{{ asset('images/banner/fa_ganjil_25.jpg') }}" alt="Kolaborasi Forum Asisten" class="w-full h-[180px] sm:h-[220px] md:h-[240px] lg:h-[320px] object-cover object-center rounded-xl shadow-2xl border border-white/10">
+                        <img src="{{ asset('images/banner/fa_ganjil_25.jpg') }}" alt="Kolaborasi Forum Asisten" class="w-full h-[180px] sm:h-[220px] md:h-[240px] lg:h-[320px] object-cover object-center rounded-md shadow-2xl border border-white/10">
                     </div>
                     <div class="banner-slide w-full transition-all duration-700 hidden opacity-0 scale-95">
-                        <img src="{{ asset('images/banner/fa_ganjil_25.jpg') }}" alt="Pengajaran dan Pendampingan Mahasiswa" class="w-full h-[180px] sm:h-[220px] md:h-[240px] lg:h-[320px] object-cover object-center rounded-xl shadow-2xl border border-white/10">
+                        <img src="{{ asset('images/banner/fa_ganjil_25.jpg') }}" alt="Pengajaran dan Pendampingan Mahasiswa" class="w-full h-[180px] sm:h-[220px] md:h-[240px] lg:h-[320px] object-cover object-center rounded-md shadow-2xl border border-white/10">
                     </div>
                 </div>
             </div>
