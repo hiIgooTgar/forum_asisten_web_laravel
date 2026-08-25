@@ -81,18 +81,18 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->belongsTo(ClassGroup::class, 'class_id');
     }
 
-    public function experiences(): HasMany
+    public function userExperiences(): HasMany
     {
-        return $this->hasMany(UserExperience::class);
+        return $this->hasMany(UserExperience::class, 'user_id');
     }
 
-    public function document(): HasOne
+    public function userDocument(): HasOne
     {
-        return $this->hasOne(UserDocument::class);
+        return $this->hasOne(UserDocument::class, 'user_id');
     }
 
     public function takenCourses(): HasMany
     {
-        return $this->hasMany(TakenCourse::class);
+        return $this->hasMany(TakenCourse::class, 'user_id');
     }
 }

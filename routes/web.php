@@ -1,6 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FacultyController;
+use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\ClassGroupController;
+
 use App\Http\Controllers\AuthenticationController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn() => redirect()->route('login'));
@@ -27,10 +33,56 @@ Route::get('/email/verify/{id}/{hash}', [AuthenticationController::class, 'verif
 
 Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logout');
 
-Route::middleware(['admin'])->prefix('admin')->group(function () {
-    Route::get('/dashboard-main', fn() => view('admin.dashboard'))->name('admin.dashboard');
+Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/faculties', [FacultyController::class, 'index'])->name('faculties.index');
+    Route::get('/faculties/create', [FacultyController::class, 'create'])->name('faculties.create');
+    Route::post('/faculties', [FacultyController::class, 'store'])->name('faculties.store');
+    Route::get('/faculties/export/pdf', [FacultyController::class, 'exportPdf'])->name('faculties.export.pdf');
+    Route::get('/faculties/export/excel', [FacultyController::class, 'exportExcel'])->name('faculties.export.excel');
+    Route::get('/faculties/{id}/edit', [FacultyController::class, 'edit'])->name('faculties.edit');
+    Route::put('/faculties/{id}', [FacultyController::class, 'update'])->name('faculties.update');
+    Route::delete('/faculties/{id}', [FacultyController::class, 'destroy'])->name('faculties.destroy');
+
+    Route::get('/study-programs', [StudyProgramController::class, 'index'])->name('study-programs.index');
+    Route::get('/study-programs/create', [StudyProgramController::class, 'create'])->name('study-programs.create');
+    Route::post('/study-programs', [StudyProgramController::class, 'store'])->name('study-programs.store');
+    Route::get('/study-programs/export/pdf', [StudyProgramController::class, 'exportPdf'])->name('study-programs.export.pdf');
+    Route::get('/study-programs/export/excel', [StudyProgramController::class, 'exportExcel'])->name('study-programs.export.excel');
+    Route::get('/study-programs/{id}/edit', [StudyProgramController::class, 'edit'])->name('study-programs.edit');
+    Route::put('/study-programs/{id}', [StudyProgramController::class, 'update'])->name('study-programs.update');
+    Route::delete('/study-programs/{id}', [StudyProgramController::class, 'destroy'])->name('study-programs.destroy');
+
+    Route::get('/class-groups', [ClassGroupController::class, 'index'])->name('class-groups.index');
+    Route::get('/class-groups/create', [ClassGroupController::class, 'create'])->name('class-groups.create');
+    Route::post('/class-groups', [ClassGroupController::class, 'store'])->name('class-groups.store');
+    Route::get('/class-groups/export/pdf', [ClassGroupController::class, 'exportPdf'])->name('class-groups.export.pdf');
+    Route::get('/class-groups/export/excel', [ClassGroupController::class, 'exportExcel'])->name('class-groups.export.excel');
+    Route::get('/class-groups/{id}/edit', [ClassGroupController::class, 'edit'])->name('class-groups.edit');
+    Route::put('/class-groups/{id}', [ClassGroupController::class, 'update'])->name('class-groups.update');
+    Route::delete('/class-groups/{id}', [ClassGroupController::class, 'destroy'])->name('class-groups.destroy');
 });
 
-Route::middleware(['user'])->group(function () {
-    Route::get('/main', fn() => view('user.dashboard'))->name('user.dashboard');
+Route::middleware(['user'])->prefix('user')->name('user.')->group(function () {
+    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/course-recommendations', [UserDashboardController::class, 'getCourseRecommendations'])->name('dashboard.course-recommendations');
+    Route::get('/profile/edit', function () {
+        return view('user.profile.edit');
+    })->name('profile.edit');
+
+    Route::get('/documents', function () {
+        return view('user.documents.index');
+    })->name('documents.index');
+
+    Route::post('/verification/request', function () {
+        return redirect()->back()->with('success', 'Permohonan verifikasi telah dikirim');
+    })->name('verification.request');
 });
+
+Route::middleware(['auth'])->get('/dashboard', function () {
+    if (auth()->guard('administrator')->check()) {
+        return redirect()->route('admin.dashboard');
+    }
+    return redirect()->route('user.dashboard');
+})->name('dashboard');

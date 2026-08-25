@@ -21,59 +21,61 @@ class AuthenticationController extends Controller
     }
 
     public function login(Request $request)
-    {
-        $messages = [
-            'email.required'    => 'Alamat email wajib diisi.',
-            'email.email'       => 'Format email tidak valid.',
-            'password.required' => 'Password wajib diisi.',
-        ];
+{
+    $messages = [
+        'email.required'    => 'Alamat email wajib diisi.',
+        'email.email'       => 'Format email tidak valid.',
+        'password.required' => 'Password wajib diisi.',
+    ];
 
-        $credentials = $request->validate([
-            'email'    => ['required', 'email'],
-            'password' => ['required'],
-        ], $messages);
+    $credentials = $request->validate([
+        'email'    => ['required', 'email'],
+        'password' => ['required'],
+    ], $messages);
 
-        if (Auth::guard('administrator')->attempt($credentials, $request->boolean('remember'))) {
-            $admin = Auth::guard('administrator')->user();
+    $remember = $request->boolean('remember');
 
-            if (!$admin->is_active) {
-                Auth::guard('administrator')->logout();
-                return back()->withErrors(['email' => 'Akun administrator Anda sedang non-aktif.']);
-            }
+    if (Auth::guard('administrator')->attempt($credentials, $remember)) {
+        $admin = Auth::guard('administrator')->user();
 
-            $request->session()->regenerate();
-            return redirect()->intended(route('admin.dashboard'))->with('success', 'Login berhasil sebagai Administrator!');
+        if (!$admin->is_active) {
+            Auth::guard('administrator')->logout();
+            return back()->withErrors(['email' => 'Akun administrator Anda sedang non-aktif.'])->onlyInput('email');
         }
 
-        if (Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
-            /** @var \App\Models\User $user */
-            $user = Auth::guard('web')->user();
-            if (!$user->hasVerifiedEmail()) {
-                Auth::guard('web')->logout();
-                return back()->withErrors([
-                    'email' => 'Email Anda belum diverifikasi. Silakan periksa kotak masuk atau folder spam email Anda.',
-                ])->onlyInput('email');
-            }
-
-            if ($user->status_account === 'inactive') {
-                Auth::guard('web')->logout();
-                return back()->withErrors(['email' => 'Akun Anda sedang ditangguhkan / non-aktif.']);
-            }
-
-            $request->session()->regenerate();
-            if ($request->boolean('remember')) {
-                Cookie::queue('e-asset_remember_email', $request->email, 60 * 24 * 30);
-            } else {
-                Cookie::queue(Cookie::forget('e-asset_remember_email'));
-            }
-
-            return redirect()->intended(route('user.dashboard'))->with('success', 'Login berhasil! Selamat datang kembali.');
-        }
-
-        return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan salah.',
-        ])->onlyInput('email');
+        $request->session()->regenerate();
+        return redirect()->intended(route('admin.dashboard'))->with('success', 'Login berhasil sebagai Administrator!');
     }
+
+    if (Auth::guard('web')->attempt($credentials, $remember)) {
+        $user = Auth::guard('web')->user();
+
+        if (!$user->hasVerifiedEmail()) {
+            Auth::guard('web')->logout();
+            return back()->withErrors([
+                'email' => 'Email Anda belum diverifikasi. Silakan periksa kotak masuk atau folder spam email Anda.',
+            ])->onlyInput('email');
+        }
+
+        if ($user->status_account === 'inactive') {
+            Auth::guard('web')->logout();
+            return back()->withErrors(['email' => 'Akun Anda sedang ditangguhkan / non-aktif.'])->onlyInput('email');
+        }
+
+        $request->session()->regenerate();
+        if ($remember) {
+            Cookie::queue('e-asset_remember_email', $request->email, 60 * 24 * 30);
+        } else {
+            Cookie::queue(Cookie::forget('e-asset_remember_email'));
+        }
+
+        return redirect()->intended(route('user.dashboard'))->with('success', 'Login berhasil! Selamat datang kembali.');
+    }
+
+    return back()->withErrors([
+        'email' => 'Email atau password yang Anda masukkan salah.',
+    ])->onlyInput('email');
+}
 
     public function showRegistrationForm()
     {

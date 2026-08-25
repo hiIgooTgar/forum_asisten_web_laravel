@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserExperience extends Model
 {
+    protected $table = 'user_experiences';
+
     protected $fillable = [
         'user_id',
         'title',
@@ -26,6 +28,6 @@ class UserExperience extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 }
