@@ -217,12 +217,12 @@
                         </a>
                     </li>
                     <li>
-                        <a class="treeview-item @yield('menu-classes', '')" href="">
+                        <a class="treeview-item @yield('menu-classes', '')" href="class-groups">
                             <i class="icon fa fas fa-circle-o"></i> Kelas
                         </a>
                     </li>
                     <li>
-                        <a class="treeview-item @yield('menu-courses', '')" href="">
+                        <a class="treeview-item @yield('menu-courses', '')" href="courses">
                             <i class="icon fa fas fa-circle-o"></i> Mata Kuliah
                         </a>
                     </li>

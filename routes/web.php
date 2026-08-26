@@ -1,10 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\ClassGroupController;
+use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FacultyController;
 use App\Http\Controllers\Admin\StudyProgramController;
-use App\Http\Controllers\Admin\ClassGroupController;
-
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use Illuminate\Support\Facades\Route;
@@ -62,6 +62,15 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     Route::get('/class-groups/{id}/edit', [ClassGroupController::class, 'edit'])->name('class-groups.edit');
     Route::put('/class-groups/{id}', [ClassGroupController::class, 'update'])->name('class-groups.update');
     Route::delete('/class-groups/{id}', [ClassGroupController::class, 'destroy'])->name('class-groups.destroy');
+
+    Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+    Route::get('/courses/create', [CourseController::class, 'create'])->name('courses.create');
+    Route::post('/courses', [CourseController::class, 'store'])->name('courses.store');
+    Route::get('/courses/export/pdf', [CourseController::class, 'exportPdf'])->name('courses.export.pdf');
+    Route::get('/courses/export/excel', [CourseController::class, 'exportExcel'])->name('courses.export.excel');
+    Route::get('/courses/{id}/edit', [CourseController::class, 'edit'])->name('courses.edit');
+    Route::put('/courses/{id}', [CourseController::class, 'update'])->name('courses.update');
+    Route::delete('/courses/{id}', [CourseController::class, 'destroy'])->name('courses.destroy');
 });
 
 Route::middleware(['user'])->prefix('user')->name('user.')->group(function () {
