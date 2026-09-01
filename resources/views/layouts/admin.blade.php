@@ -3,11 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <meta name="description" content="Forum Asisten - Administrator Panel Universitas Amikom Purwokerto">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <title>@yield('title', 'Administrator Panel') - Forum Asisten</title>
+
+    <!-- Base CSS -->
     <link rel="stylesheet" href="{{ asset('layout/css/base.css') }}">
     <link rel="stylesheet" href="{{ asset('layout/css/components-form.css') }}">
     <link rel="stylesheet" href="{{ asset('layout/css/components-page.css') }}">
@@ -17,14 +19,17 @@
     <link rel="stylesheet" href="{{ asset('layout/css/navbar.css') }}">
     <link rel="stylesheet" href="{{ asset('layout/css/sidebar.css') }}">
     <link rel="stylesheet" href="{{ asset('layout/css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('font/font-style.css') }}">
+    <link rel="stylesheet" href="{{ asset('layout/css/dataTables.bootstrap.min.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
         integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    {{-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> --}}
-    <link rel="stylesheet" href="{{ asset('font/font-style.css') }}">
-    <link rel="stylesheet" href="{{ asset('layout/css/dataTables.bootstrap.min.css') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+
+    <link rel="stylesheet" href="{{ asset('layout/css/custom/layout.css') }}">
+
     <style>
         .select2-container--default .select2-selection--single {
             height: calc(2.25rem + 2px);
@@ -49,6 +54,7 @@
     </style>
 
     @stack('styles')
+
 </head>
 
 <body class="app sidebar-mini">
@@ -56,15 +62,11 @@
         <a class="app-header__logo" href="{{ route('admin.dashboard') }}">
             <img src="{{ asset('images/logo/logo-fa-white-v2.png') }}" alt="Forum Asisten"
                 style="height: 32px; padding: 4px 0;">
-            <span>Forum Asisten</span>
+            <span class="d-none d-sm-inline">Forum Asisten</span>
         </a>
         <a class="app-sidebar__toggle" href="#" data-toggle="sidebar" aria-label="Hide Sidebar"></a>
-        <ul class="app-nav">
-            {{-- <li class="app-search">
-                <input class="app-search__input" type="search" placeholder="Cari...">
-                <button class="app-search__button"><i class="fa fas fa-search"></i></button>
-            </li> --}}
 
+        <ul class="app-nav">
             <li class="dropdown">
                 <a class="app-nav__item" href="#" data-toggle="dropdown" aria-label="Show notifications">
                     <i class="fa fas fa-bell fa-lg"></i>
@@ -87,57 +89,19 @@
                                 </div>
                             </a>
                         </li>
-                        <li>
-                            <a class="app-notification__item" href="#">
-                                <span class="app-notification__icon">
-                                    <span class="fa-stack fa-lg">
-                                        <i class="fa fas fa-circle fa-stack-2x text-success"></i>
-                                        <i class="fa fas fa-check-circle fa-stack-1x fa-inverse"></i>
-                                    </span>
-                                </span>
-                                <div>
-                                    <p class="app-notification__message">Verifikasi dokumen berhasil</p>
-                                    <p class="app-notification__meta">1 jam lalu</p>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="app-notification__item" href="#">
-                                <span class="app-notification__icon">
-                                    <span class="fa-stack fa-lg">
-                                        <i class="fa fas fa-circle fa-stack-2x text-warning"></i>
-                                        <i class="fa fas fa-clock-o fa-stack-1x fa-inverse"></i>
-                                    </span>
-                                </span>
-                                <div>
-                                    <p class="app-notification__message">Pendaftaran akan ditutup dalam 2 hari</p>
-                                    <p class="app-notification__meta">3 jam lalu</p>
-                                </div>
-                            </a>
-                        </li>
                     </div>
-                    <li class="app-notification__footer">
-                        <a href="#">Lihat semua notifikasi.</a>
-                    </li>
+                    <li class="app-notification__footer"><a href="#">Lihat semua notifikasi.</a></li>
                 </ul>
             </li>
 
             <li class="dropdown">
                 <a class="app-nav__item" href="#" data-toggle="dropdown" aria-label="Open Profile Menu">
                     <i class="fa fas fa-user fa-lg"></i>
-                    <span class="user-name d-none d-md-inline">{{ Auth::user()->full_name ?? 'Admin' }}</span>
+                    <span class="user-name d-none d-md-inline ml-1">{{ Auth::user()->full_name ?? 'Admin' }}</span>
                 </a>
                 <ul class="dropdown-menu settings-menu dropdown-menu-right">
-                    <li>
-                        <a class="dropdown-item" href="">
-                            <i class="fa fas fa-user fa-lg"></i> Profil
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="">
-                            <i class="fa fas fa-cog fa-lg"></i> Pengaturan
-                        </a>
-                    </li>
+                    <li><a class="dropdown-item" href="#"><i class="fa fas fa-user fa-lg"></i> Profil</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa fas fa-cog fa-lg"></i> Pengaturan</a></li>
                     <li class="dropdown-divider"></li>
                     <li>
                         <a class="dropdown-item" href="{{ route('logout') }}"
@@ -278,6 +242,7 @@
         </ul>
     </aside>
 
+
     <main class="app-content">
         <div class="app-title">
             <div>
@@ -285,31 +250,54 @@
                 <p>@yield('page-description', 'Panel Administrasi Forum Asisten')</p>
             </div>
             <ul class="app-breadcrumb breadcrumb side">
-                {{-- <li class="breadcrumb-item">
-                    <i class="fa fas fa-home fa-lg"></i>
-                </li> --}}
                 @yield('breadcrumb')
             </ul>
         </div>
 
         @yield('content')
     </main>
+
+    <div class="modal fade" id="globalCropModal" tabindex="-1" role="dialog"
+        aria-labelledby="globalCropModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="globalCropModalLabel">Potong Gambar</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="img-container">
+                        <img id="globalImageToCrop" src="">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="globalCropBtn">
+                        <i class="fa fa-crop"></i> Potong & Simpan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="{{ asset('layout/js/jquery-3.3.1.min.js') }}"></script>
     <script src="{{ asset('layout/js/popper.min.js') }}"></script>
     <script src="{{ asset('layout/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('layout/js/main.js') }}"></script>
     <script src="{{ asset('layout/js/plugins/pace.min.js') }}"></script>
-
     <script src="{{ asset('layout/js/plugins/jquery.dataTables.min.js') }}"></script>
     <script src="{{ asset('layout/js/plugins/dataTables.bootstrap.min.js') }}"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 
+
+    <script src="{{ asset('layout/js/custom/layout-admin.js') }}"></script>
+    <script src="{{ asset('layout/js/custom/cropper.js') }}"></script>
     <script>
         $(document).ready(function() {
-            $('#dataTables_plugin').DataTable();
-
             $('.select2').select2({
                 placeholder: "-- Pilih Data --",
                 allowClear: true,
@@ -319,7 +307,6 @@
     </script>
 
     @stack('scripts')
-
     @include('partials.template-toast')
 </body>
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdministratorController;
 use App\Http\Controllers\Admin\ClassGroupController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -35,6 +36,15 @@ Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logou
 
 Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/data-administrators', [AdministratorController::class, 'index'])->name('data-administrators.index');
+    Route::get('/data-administrators/create', [AdministratorController::class, 'create'])->name('data-administrators.create');
+    Route::post('/data-administrators', [AdministratorController::class, 'store'])->name('data-administrators.store');
+    Route::get('/data-administrators/export/pdf', [AdministratorController::class, 'exportPdf'])->name('data-administrators.export.pdf');
+    Route::get('/data-administrators/export/excel', [AdministratorController::class, 'exportExcel'])->name('data-administrators.export.excel');
+    Route::get('/data-administrators/{id}/edit', [AdministratorController::class, 'edit'])->name('data-administrators.edit');
+    Route::put('/data-administrators/{id}', [AdministratorController::class, 'update'])->name('data-administrators.update');
+    Route::delete('/data-administrators/{id}', [AdministratorController::class, 'destroy'])->name('data-administrators.destroy');
 
     Route::get('/faculties', [FacultyController::class, 'index'])->name('faculties.index');
     Route::get('/faculties/create', [FacultyController::class, 'create'])->name('faculties.create');

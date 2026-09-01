@@ -194,7 +194,7 @@
                 <th width="14%" class="text-center">Kode MK</th>
                 <th width="26%">Nama Mata Kuliah</th>
                 <th width="20%">Program Studi</th>
-                <th width="9%" class="text-center">Sems</th>
+                <th width="9%" class="text-center">Semester</th>
                 <th width="7%" class="text-center">SKS</th>
                 <th width="10%" class="text-center">Kuota</th>
                 <th width="10%" class="text-center">Status</th>
